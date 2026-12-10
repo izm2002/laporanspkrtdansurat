@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b63">
+<title>Laporan Perjalanan Dinas SPKRT 2027</title>
+<style>
+:root{--blue:#123b63;--pale:#eef4f8;--line:#cbd5df;--text:#17212b}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:var(--text);font:15px/1.45 Arial,sans-serif}
+header{background:var(--blue);color:white;padding:20px 16px}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;font-size:13px;opacity:.9}
+main{max-width:850px;margin:18px auto;padding:0 12px 36px}
+.panel{background:#fff;border:1px solid #e0e6eb;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #1020300b}
+h2{font-size:16px;margin:0 0 12px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+input,textarea{width:100%;border:1px solid #bac6d1;border-radius:8px;padding:11px;font:inherit;background:#fff;color:var(--text)}
+textarea{min-height:76px;resize:vertical}
+.field{margin-bottom:10px}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-bottom:10px}
+.time-row strong{display:block;font-size:14px;margin-bottom:5px}
+.household{border:1px solid var(--line);border-radius:10px;padding:13px;margin:12px 0;background:#fcfdfe}
+.household-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.household-head b{color:var(--blue)}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.add{background:var(--pale);color:var(--blue);width:100%;border:1px dashed #7893aa}
+.remove{background:#fff0f0;color:#a32626;padding:7px 10px;font-size:12px}
+.primary{background:var(--blue);color:#fff;width:100%;font-size:16px;padding:15px}
+.hint{font-size:12px;color:#5b6874;margin:8px 0 0}
+.actions{display:grid;gap:9px}
+#status{font-size:13px;color:#245d36;text-align:center}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.time-row{grid-template-columns:1fr 1fr}main{margin-top:12px}}
+/* Printable report */
+#printArea{display:none}
+@media print{
+ @page{size:A4 portrait;margin:15mm 13mm}
+ body{background:white;color:#000;font:10.5pt/1.3 "Times New Roman",serif}
+ header,main{display:none!important}
+ #printArea{display:block!important}
+ .report-title{text-align:center;font-weight:bold;font-size:15pt;margin:0 0 18px}
+.identity > div {
+  display: grid;
+  grid-template-columns: 125px 15px 1fr;
+  gap: 0;
+  align-items: start;
+}
+
+.identity b {
+  font-weight: normal;
+  text-align: center;
+}
+ table{width:100%;border-collapse:collapse;table-layout:fixed}
+ th,td{border:1px solid #222;padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}
+ th{text-align:center;font-weight:bold}
+ .no{width:2%}.jam{width:14%}.uraian{width:25%}.problem{width:22%}.solution{width:25%}.ket{width:12%}
+ .section-row{background:#eee}
+ .signature{margin:28px 0 0 auto;width:42%;text-align:center;page-break-inside:avoid}
+ .signature .space{height:62px}
+ .appendix h3{text-align:center;margin:48px 0 18px}
+ .photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .photos img{width:100%;max-height:230px;object-fit:contain;page-break-inside:avoid}
+ .photo-caption{font-size:9pt;text-align:center;margin-top:3px}
+ .muted{color:#333}
+}
+#target,
+#ditemukan,
+#tidakDitemukan {
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>Laporan Perjalanan Dinas SPKRT 2027</h1>
+ <p>BPS Kota Jakarta Barat · Form pengisian petugas</p>
+</header>
+<main>
+ <section class="panel">
+  <h2>Identitas Petugas</h2>
+  <div class="grid">
+   <div class="field"><label for="nama">Nama Pelaksana</label><input id="nama" placeholder="Nama lengkap petugas"></div>
+   <div class="field"><label for="wilayah">Wilayah Tugas</label><input id="wilayah" value="Kota Jakarta Barat"></div>
+   <div class="field"><label for="lokasi">Lokasi Pendataan</label><input id="lokasi" placeholder="RT RW dan Kelurahan Wilayah Pendataan"></div>
+   <div class="field"><label for="tanggal">Tanggal</label><input id="tanggal" type="date"></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>Waktu Kegiatan</h2>
+  <div class="time-row"><div><strong>Perjalanan menuju lokasi</strong><label for="berangkatMulai">Mulai</label><input id="berangkatMulai" type="time" value="07:00"></div><div><label for="berangkatSelesai">Selesai</label><input id="berangkatSelesai" type="time" value="07:10"></div></div>
+  <div class="time-row"><div><strong>Pendataan lapangan</strong><label for="lapanganMulai">Mulai</label><input id="lapanganMulai" type="time" value="07:10"></div><div><label for="lapanganSelesai">Selesai</label><input id="lapanganSelesai" type="time" value="20:00"></div></div>
+  <div class="time-row"><div><strong>Perjalanan kembali</strong><label for="pulangMulai">Mulai</label><input id="pulangMulai" type="time" value="20:00"></div><div><label for="pulangSelesai">Selesai</label><input id="pulangSelesai" type="time" value="20:10"></div></div>
+  <p class="hint">Waktu dicatat per rangkaian kegiatan, bukan per rumah tangga.</p>
+ </section>
+
+<section class="panel">
+  <h2>Rekapitulasi Hasil Pendataan</h2>
+
+  <div class="field">
+    <label>1. Jumlah Keluarga Target Updating</label>
+    <input id="target" type="number" min="0"
+      placeholder="Masukkan jumlah keluarga">
+  </div>
+
+  <div class="field">
+    <label>2. Jumlah Rumah Tangga yang Ditemukan</label>
+    <input id="ditemukan" type="number" min="0"
+      placeholder="Masukkan jumlah rumah tangga">
+  </div>
+
+  <div class="field">
+    <label>3. Jumlah Rumah Tangga Pindah/Tidak Ditemukan</label>
+    <input id="tidakDitemukan" type="number" min="0"
+      placeholder="Masukkan jumlah rumah tangga">
+  </div>
+
+  <hr>
+
+  <h2>4. Permasalahan (Minimal 3)</h2>
+  <div id="masalahContainer"></div>
+  <button type="button" class="add"
+    onclick="tambahIsian('masalahContainer','Permasalahan')">
+    ＋ Tambah Permasalahan
+  </button>
+
+  <hr>
+
+  <h2>5. Pemecahan Masalah (Minimal 3)</h2>
+  <div id="solusiContainer"></div>
+  <button type="button" class="add"
+    onclick="tambahIsian('solusiContainer','Pemecahan Masalah')">
+    ＋ Tambah Pemecahan Masalah
+  </button>
+
+  <hr>
+
+</section>
+
+  <h2>Dokumentasi Kegiatan (Wajib)</h2>
+
+  <div class="field">
+    <label for="photos">Upload minimal 2 foto kegiatan</label>
+    <input
+      id="photos"
+      type="file"
+      accept="image/*"
+      multiple
+      required
+    >
+  </div>
+
+  <p class="hint">
+    Wajib mengunggah sekurang-kurangnya 2 foto kegiatan.
+    Foto akan dimasukkan ke halaman lampiran PDF.
+  </p>
+</section>
+ <section class="panel">
+  <div class="actions">
+   <button type="button" class="primary" onclick="makePDF()">Buat / Unduh PDF</button>
+   <div id="status" aria-live="polite"></div>
+  </div>
+  <p class="hint">Di HP, setelah tampilan cetak terbuka, pilih “Simpan sebagai PDF” atau “Save as PDF”.</p>
+ </section>
+</main>
+<div id="printArea"></div>
+<script>
+
+function val(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  }[c])).replace(/\n/g, '<br>');
+}
+
+// Membuat kolom permasalahan dan solusi
+function tambahIsian(containerId, label) {
+  const container = document.getElementById(containerId);
+  const jumlah = container.children.length + 1;
+
+  const div = document.createElement('div');
+  div.className = 'field';
+  div.innerHTML = `
+    <label>${label} ${jumlah}</label>
+    <textarea class="isian-dinamis"
+      placeholder="Tuliskan ${label.toLowerCase()}..."
+      rows="2"></textarea>
+    <button type="button" class="remove"
+      onclick="this.parentElement.remove(); renumberIsian('${containerId}','${label}')">
+      Hapus
+    </button>
+  `;
+
+  container.appendChild(div);
+}
+
+// Mengatur ulang nomor kolom setelah penghapusan
+function renumberIsian(containerId, label) {
+  const container = document.getElementById(containerId);
+
+  [...container.children].forEach((div, i) => {
+    div.querySelector('label').textContent = label + ' ' + (i + 1);
+  });
+}
+
+// Tanggal laporan
+function fmtDate(s) {
+  if (!s) return '';
+  const [y,m,d] = s.split('-');
+  const bulan = [
+    'Januari','Februari','Maret','April',
+    'Mei','Juni','Juli','Agustus',
+    'September','Oktober','November','Desember'
+  ];
+  return `${d} ${bulan[Number(m)-1]} ${y}`;
+}
+
+// Membuat laporan PDF
+async function makePDF() {
+  const status = document.getElementById('status');
+
+  if (!val('nama') || !val('lokasi') || !val('tanggal')) {
+    status.textContent = 'Lengkapi identitas petugas dan tanggal terlebih dahulu.';
+    return;
+  }
+
+  if (val('target') === '' ||
+      val('ditemukan') === '' ||
+      val('tidakDitemukan') === '') {
+    status.textContent = 'Lengkapi seluruh jumlah hasil pendataan.';
+    return;
+  }
+
+  const masalah = [
+    ...document.querySelectorAll('#masalahContainer textarea')
+  ].map(e => e.value.trim()).filter(Boolean);
+
+  const solusi = [
+    ...document.querySelectorAll('#solusiContainer textarea')
+  ].map(e => e.value.trim()).filter(Boolean);
+
+  if (masalah.length < 3) {
+    status.textContent = 'Isi minimal 3 permasalahan.';
+    return;
+  }
+
+  if (solusi.length < 3) {
+    status.textContent = 'Isi minimal 3 pemecahan masalah.';
+    return;
+  }
+
+  const fileInput = document.getElementById('photos');
+
+  if (fileInput.files.length < 2) {
+    status.textContent = 'Upload minimal 2 foto kegiatan.';
+    return;
+  }
+
+  const tanggal = fmtDate(val('tanggal'));
+
+  let fotoHTML = '';
+
+  const fotoData = await Promise.all(
+    [...fileInput.files].map(file =>
+      new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+          src: reader.result,
+          name: file.name
+        });
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      })
+    )
+  );
+
+  fotoData.filter(Boolean).forEach(foto => {
+fotoHTML += `
+  <div>
+    <img src="${foto.src}">
+  </div>
+    `;
+  });
+
+  const printArea = document.getElementById('printArea');
+
+  printArea.innerHTML = `
+    <div class="report-title">
+      LAPORAN KEGIATAN HARIAN
+    </div>
+
+<div class="identity">
+  <div><span>Nama Pelaksana</span><b>:</b><span>${esc(val('nama'))}</span></div>
+  <div><span>Wilayah Tugas</span><b>:</b><span>${esc(val('wilayah'))}</span></div>
+  <div><span>Lokasi Pendataan</span><b>:</b><span>${esc(val('lokasi'))}</span></div>
+  <div><span>Tanggal</span><b>:</b><span>${tanggal}</span></div>
+</div>
+
+    <h3>Waktu Kegiatan</h3>
+
+    <table>
+      <tr><th style="width:5%; text-align: center;">No</th><th style="width:30%; text-align: center;">Jam</th><th style="width:65%; text-align: center;">Uraian Kegiatan</th></tr>
+      <tr>
+        <td>1</td>
+        <td>${val('berangkatMulai')} - ${val('berangkatSelesai')}</td>
+        <td>Perjalanan menuju lokasi pendataan</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>${val('lapanganMulai')} - ${val('lapanganSelesai')}</td>
+        <td>Pelaksanaan pendataan lapangan</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>${val('pulangMulai')} - ${val('pulangSelesai')}</td>
+        <td>Perjalanan kembali</td>
+      </tr>
+    </table>
+
+    <h3>Rekapitulasi Hasil Pendataan</h3>
+
+    <table>
+      <tr><th style="width:80%; text-align: center;">Uraian</th><th style="width:20%; text-align: center;">Jumlah</th></tr>
+      <tr><td>Keluarga target updating</td><td style="text-align: center;">${esc(val('target'))}</td></tr>
+      <tr><td>Rumah tangga ditemukan</td><td style="text-align: center;">${esc(val('ditemukan'))}</td></tr>
+      <tr><td>Rumah tangga pindah/tidak ditemukan</td><td td style="text-align: center;">${esc(val('tidakDitemukan'))}</td></tr>
+    </table>
+
+    <h3>Permasalahan</h3>
+    <table>
+      ${masalah.map((m,i) =>
+        `<tr><td style="width:8%">${i+1}</td><td>${esc(m)}</td></tr>`
+      ).join('')}
+    </table>
+
+    <h3>Pemecahan Masalah</h3>
+    <table>
+      ${solusi.map((s,i) =>
+        `<tr><td style="width:8%">${i+1}</td><td>${esc(s)}</td></tr>`
+      ).join('')}
+    </table>
+
+    <div class="signature">
+      Jakarta, ${tanggal}<br>
+      Yang Melaporkan,
+      <div class="space"></div>
+      <b><u>${esc(val('nama'))}</u></b>
+    </div>
+
+    <div class="appendix">
+      <h3>Lampiran Dokumentasi Kegiatan</h3>
+      <div class="photos">${fotoHTML}</div>
+    </div>
+  `;
+
+  status.textContent =
+    'Laporan siap dicetak. Pilih Simpan sebagai PDF.';
+
+  setTimeout(() => window.print(), 300);
+}
+
+// Membuat 3 kolom awal secara otomatis
+for (let i = 0; i < 3; i++) {
+  tambahIsian('masalahContainer', 'Permasalahan');
+  tambahIsian('solusiContainer', 'Pemecahan Masalah');
+}
+
+// Mengisi tanggal hari ini
+document.getElementById('tanggal').value =
+  new Date().toISOString().slice(0, 10);
+
+</script>
+</body>
+</html>
