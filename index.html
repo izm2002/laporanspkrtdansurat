@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b63">
 <title>Laporan Perjalanan Dinas SPKRT 2027</title>
+
 <style>
 :root{--blue:#123b63;--pale:#eef4f8;--line:#cbd5df;--text:#17212b}
 *{box-sizing:border-box}
@@ -32,94 +34,274 @@ button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;font-size:14
 .hint{font-size:12px;color:#5b6874;margin:8px 0 0}
 .actions{display:grid;gap:9px}
 #status{font-size:13px;color:#245d36;text-align:center}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.time-row{grid-template-columns:1fr 1fr}main{margin-top:12px}}
+
+@media(max-width:560px){
+.grid{grid-template-columns:1fr}
+.time-row{grid-template-columns:1fr 1fr}
+main{margin-top:12px}
+}
+
 /* Printable report */
 #printArea{display:none}
+
 @media print{
  @page{size:A4 portrait;margin:15mm 13mm}
+
  body{background:white;color:#000;font:10.5pt/1.3 "Times New Roman",serif}
  header,main{display:none!important}
  #printArea{display:block!important}
- .report-title{text-align:center;font-weight:bold;font-size:15pt;margin:0 0 18px}
-.identity > div {
-  display: grid;
-  grid-template-columns: 125px 15px 1fr;
-  gap: 0;
-  align-items: start;
+
+ .report-title{
+   text-align:center;
+   font-weight:bold;
+   font-size:15pt;
+   margin:0 0 18px
+ }
+
+ .identity > div {
+   display:grid;
+   grid-template-columns:125px 15px 1fr;
+   gap:0;
+   align-items:start;
+ }
+
+ .identity b {
+   font-weight:normal;
+   text-align:center;
+ }
+
+ table{
+   width:100%;
+   border-collapse:collapse;
+   table-layout:fixed
+ }
+
+ th,td{
+   border:1px solid #222;
+   padding:7px 6px;
+   vertical-align:top;
+   overflow-wrap:anywhere
+ }
+
+ th{text-align:center;font-weight:bold}
+
+ .no{width:2%}
+ .jam{width:14%}
+ .uraian{width:25%}
+ .problem{width:22%}
+ .solution{width:25%}
+ .ket{width:12%}
+
+ .section-row{background:#eee}
+
+ .signature{
+   margin:28px 0 0 auto;
+   width:42%;
+   text-align:center;
+   page-break-inside:avoid
+ }
+
+ .signature .space{height:62px}
+
+ .appendix h3{
+   text-align:center;
+   margin:48px 0 18px
+ }
+
+ .photos{
+   display:grid;
+   grid-template-columns:1fr 1fr;
+   gap:14px
+ }
+
+ .photos img{
+   width:100%;
+   max-height:230px;
+   object-fit:contain;
+   page-break-inside:avoid
+ }
+
+ .photo-caption{
+   font-size:9pt;
+   text-align:center;
+   margin-top:3px
+ }
+
+ .muted{color:#333}
+
+ /* SURAT PERNYATAAN */
+ .statement-page{
+   page-break-before:always;
+   break-before:page;
+   font-family:"Times New Roman",serif;
+   font-size:12pt;
+   line-height:1.7;
+   color:#000;
+   min-height:250mm;
+ }
+
+ .statement-title{
+   text-align:center;
+   font-size:16pt;
+   font-weight:bold;
+   margin:0 0 75px;
+ }
+
+ .statement-identity > div{
+   display:grid;
+   grid-template-columns:140px 15px 1fr;
+   margin-bottom:8px;
+ }
+
+ .statement-identity b{
+   font-weight:normal;
+   text-align:center;
+ }
+
+ .statement-paragraph{
+   text-align:justify;
+   margin-top:38px;
+   line-height:1.8;
+ }
+
+ .statement-closing{
+   text-align:justify;
+   margin-top:12px;
+   line-height:1.8;
+ }
+
+ .statement-signature{
+   text-align:center;
+   width:48%;
+   margin:125px 0 0 auto;
+   line-height:1.7;
+   page-break-inside:avoid;
+ }
+
+ .statement-signature .name{
+   margin-top:85px;
+ }
 }
 
-.identity b {
-  font-weight: normal;
-  text-align: center;
-}
- table{width:100%;border-collapse:collapse;table-layout:fixed}
- th,td{border:1px solid #222;padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}
- th{text-align:center;font-weight:bold}
- .no{width:2%}.jam{width:14%}.uraian{width:25%}.problem{width:22%}.solution{width:25%}.ket{width:12%}
- .section-row{background:#eee}
- .signature{margin:28px 0 0 auto;width:42%;text-align:center;page-break-inside:avoid}
- .signature .space{height:62px}
- .appendix h3{text-align:center;margin:48px 0 18px}
- .photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
- .photos img{width:100%;max-height:230px;object-fit:contain;page-break-inside:avoid}
- .photo-caption{font-size:9pt;text-align:center;margin-top:3px}
- .muted{color:#333}
-}
 #target,
 #ditemukan,
-#tidakDitemukan {
-  text-align: center;
+#tidakDitemukan{
+  text-align:center;
 }
 </style>
 </head>
+
 <body>
+
 <header>
  <h1>Laporan Perjalanan Dinas SPKRT 2027</h1>
  <p>BPS Kota Jakarta Barat · Form pengisian petugas</p>
 </header>
+
 <main>
+
  <section class="panel">
   <h2>Identitas Petugas</h2>
+
   <div class="grid">
-   <div class="field"><label for="nama">Nama Pelaksana</label><input id="nama" placeholder="Nama lengkap petugas"></div>
-   <div class="field"><label for="wilayah">Wilayah Tugas</label><input id="wilayah" value="Kota Jakarta Barat"></div>
-   <div class="field"><label for="lokasi">Lokasi Pendataan</label><input id="lokasi" placeholder="RT RW dan Kelurahan Wilayah Pendataan"></div>
-   <div class="field"><label for="tanggal">Tanggal</label><input id="tanggal" type="date"></div>
+
+   <div class="field">
+    <label for="nama">Nama Pelaksana</label>
+    <input id="nama" placeholder="Nama lengkap petugas">
+   </div>
+
+   <div class="field">
+    <label for="nik">NIK</label>
+    <input id="nik" placeholder="Masukkan NIK">
+   </div>
+
+   <div class="field">
+    <label for="wilayah">Wilayah Tugas</label>
+    <input id="wilayah" value="Kota Jakarta Barat">
+   </div>
+
+   <div class="field">
+    <label for="lokasi">Lokasi Pendataan</label>
+    <input id="lokasi" placeholder="RT RW dan Kelurahan Wilayah Pendataan">
+   </div>
+
+   <div class="field">
+    <label for="tanggal">Tanggal</label>
+    <input id="tanggal" type="date">
+   </div>
+
   </div>
  </section>
+
  <section class="panel">
   <h2>Waktu Kegiatan</h2>
-  <div class="time-row"><div><strong>Perjalanan menuju lokasi</strong><label for="berangkatMulai">Mulai</label><input id="berangkatMulai" type="time" value="07:00"></div><div><label for="berangkatSelesai">Selesai</label><input id="berangkatSelesai" type="time" value="07:10"></div></div>
-  <div class="time-row"><div><strong>Pendataan lapangan</strong><label for="lapanganMulai">Mulai</label><input id="lapanganMulai" type="time" value="07:10"></div><div><label for="lapanganSelesai">Selesai</label><input id="lapanganSelesai" type="time" value="20:00"></div></div>
-  <div class="time-row"><div><strong>Perjalanan kembali</strong><label for="pulangMulai">Mulai</label><input id="pulangMulai" type="time" value="20:00"></div><div><label for="pulangSelesai">Selesai</label><input id="pulangSelesai" type="time" value="20:10"></div></div>
+
+  <div class="time-row">
+   <div>
+    <strong>Perjalanan menuju lokasi</strong>
+    <label for="berangkatMulai">Mulai</label>
+    <input id="berangkatMulai" type="time" value="07:00">
+   </div>
+   <div>
+    <label for="berangkatSelesai">Selesai</label>
+    <input id="berangkatSelesai" type="time" value="07:10">
+   </div>
+  </div>
+
+  <div class="time-row">
+   <div>
+    <strong>Pendataan lapangan</strong>
+    <label for="lapanganMulai">Mulai</label>
+    <input id="lapanganMulai" type="time" value="07:10">
+   </div>
+   <div>
+    <label for="lapanganSelesai">Selesai</label>
+    <input id="lapanganSelesai" type="time" value="20:00">
+   </div>
+  </div>
+
+  <div class="time-row">
+   <div>
+    <strong>Perjalanan kembali</strong>
+    <label for="pulangMulai">Mulai</label>
+    <input id="pulangMulai" type="time" value="20:00">
+   </div>
+   <div>
+    <label for="pulangSelesai">Selesai</label>
+    <input id="pulangSelesai" type="time" value="20:10">
+   </div>
+  </div>
+
   <p class="hint">Waktu dicatat per rangkaian kegiatan, bukan per rumah tangga.</p>
  </section>
 
-<section class="panel">
+ <section class="panel">
+
   <h2>Rekapitulasi Hasil Pendataan</h2>
 
   <div class="field">
-    <label>1. Jumlah Keluarga Target Updating</label>
-    <input id="target" type="number" min="0"
-      placeholder="Masukkan jumlah keluarga">
+   <label>1. Jumlah Keluarga Target Updating</label>
+   <input id="target" type="number" min="0"
+     placeholder="Masukkan jumlah keluarga">
   </div>
 
   <div class="field">
-    <label>2. Jumlah Rumah Tangga yang Ditemukan</label>
-    <input id="ditemukan" type="number" min="0"
-      placeholder="Masukkan jumlah rumah tangga">
+   <label>2. Jumlah Rumah Tangga yang Ditemukan</label>
+   <input id="ditemukan" type="number" min="0"
+     placeholder="Masukkan jumlah rumah tangga">
   </div>
 
   <div class="field">
-    <label>3. Jumlah Rumah Tangga Pindah/Tidak Ditemukan</label>
-    <input id="tidakDitemukan" type="number" min="0"
-      placeholder="Masukkan jumlah rumah tangga">
+   <label>3. Jumlah Rumah Tangga Pindah/Tidak Ditemukan</label>
+   <input id="tidakDitemukan" type="number" min="0"
+     placeholder="Masukkan jumlah rumah tangga">
   </div>
 
   <hr>
 
   <h2>4. Permasalahan (Minimal 3)</h2>
   <div id="masalahContainer"></div>
+
   <button type="button" class="add"
     onclick="tambahIsian('masalahContainer','Permasalahan')">
     ＋ Tambah Permasalahan
@@ -129,6 +311,7 @@ button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;font-size:14
 
   <h2>5. Pemecahan Masalah (Minimal 3)</h2>
   <div id="solusiContainer"></div>
+
   <button type="button" class="add"
     onclick="tambahIsian('solusiContainer','Pemecahan Masalah')">
     ＋ Tambah Pemecahan Masalah
@@ -136,35 +319,44 @@ button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;font-size:14
 
   <hr>
 
-</section>
+ </section>
 
-  <h2>Dokumentasi Kegiatan (Wajib)</h2>
+ <h2>Dokumentasi Kegiatan (Wajib)</h2>
 
-  <div class="field">
-    <label for="photos">Upload minimal 2 foto kegiatan</label>
-    <input
-      id="photos"
-      type="file"
-      accept="image/*"
-      multiple
-      required
-    >
+ <div class="field">
+  <label for="photos">Upload minimal 2 foto kegiatan</label>
+  <input
+    id="photos"
+    type="file"
+    accept="image/*"
+    multiple
+    required
+  >
+ </div>
+
+ <p class="hint">
+  Wajib mengunggah sekurang-kurangnya 2 foto kegiatan.
+  Foto akan dimasukkan ke halaman lampiran PDF.
+ </p>
+
+ <section class="panel">
+  <div class="actions">
+   <button type="button" class="primary" onclick="makePDF()">
+    Buat / Unduh PDF
+   </button>
+   <div id="status" aria-live="polite"></div>
   </div>
 
   <p class="hint">
-    Wajib mengunggah sekurang-kurangnya 2 foto kegiatan.
-    Foto akan dimasukkan ke halaman lampiran PDF.
+   Di HP, setelah tampilan cetak terbuka, pilih
+   “Simpan sebagai PDF” atau “Save as PDF”.
   </p>
-</section>
- <section class="panel">
-  <div class="actions">
-   <button type="button" class="primary" onclick="makePDF()">Buat / Unduh PDF</button>
-   <div id="status" aria-live="polite"></div>
-  </div>
-  <p class="hint">Di HP, setelah tampilan cetak terbuka, pilih “Simpan sebagai PDF” atau “Save as PDF”.</p>
  </section>
+
 </main>
+
 <div id="printArea"></div>
+
 <script>
 
 function val(id) {
@@ -173,8 +365,11 @@ function val(id) {
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;',
-    '"':'&quot;', "'":'&#39;'
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
   }[c])).replace(/\n/g, '<br>');
 }
 
@@ -185,6 +380,7 @@ function tambahIsian(containerId, label) {
 
   const div = document.createElement('div');
   div.className = 'field';
+
   div.innerHTML = `
     <label>${label} ${jumlah}</label>
     <textarea class="isian-dinamis"
@@ -211,35 +407,46 @@ function renumberIsian(containerId, label) {
 // Tanggal laporan
 function fmtDate(s) {
   if (!s) return '';
+
   const [y,m,d] = s.split('-');
+
   const bulan = [
     'Januari','Februari','Maret','April',
     'Mei','Juni','Juli','Agustus',
     'September','Oktober','November','Desember'
   ];
+
   return `${d} ${bulan[Number(m)-1]} ${y}`;
 }
 
 // Membuat laporan PDF
 async function makePDF() {
+
   const status = document.getElementById('status');
 
-  if (!val('nama') || !val('lokasi') || !val('tanggal')) {
-    status.textContent = 'Lengkapi identitas petugas dan tanggal terlebih dahulu.';
+  // Validasi identitas petugas
+  if (!val('nama') || !val('nik') || !val('lokasi') || !val('tanggal')) {
+    status.textContent =
+      'Lengkapi nama, NIK, lokasi, dan tanggal terlebih dahulu.';
     return;
   }
 
+  // Validasi rekapitulasi
   if (val('target') === '' ||
       val('ditemukan') === '' ||
       val('tidakDitemukan') === '') {
-    status.textContent = 'Lengkapi seluruh jumlah hasil pendataan.';
+
+    status.textContent =
+      'Lengkapi seluruh jumlah hasil pendataan.';
     return;
   }
 
+  // Mengambil data permasalahan
   const masalah = [
     ...document.querySelectorAll('#masalahContainer textarea')
   ].map(e => e.value.trim()).filter(Boolean);
 
+  // Mengambil data solusi
   const solusi = [
     ...document.querySelectorAll('#solusiContainer textarea')
   ].map(e => e.value.trim()).filter(Boolean);
@@ -254,6 +461,7 @@ async function makePDF() {
     return;
   }
 
+  // Validasi foto
   const fileInput = document.getElementById('photos');
 
   if (fileInput.files.length < 2) {
@@ -265,14 +473,17 @@ async function makePDF() {
 
   let fotoHTML = '';
 
+  // Membaca foto
   const fotoData = await Promise.all(
     [...fileInput.files].map(file =>
       new Promise(resolve => {
         const reader = new FileReader();
+
         reader.onload = () => resolve({
           src: reader.result,
           name: file.name
         });
+
         reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
       })
@@ -280,58 +491,115 @@ async function makePDF() {
   );
 
   fotoData.filter(Boolean).forEach(foto => {
-fotoHTML += `
-  <div>
-    <img src="${foto.src}">
-  </div>
+
+    fotoHTML += `
+      <div>
+        <img src="${foto.src}">
+      </div>
     `;
+
   });
 
   const printArea = document.getElementById('printArea');
 
   printArea.innerHTML = `
+
+    <!-- HALAMAN LAPORAN KEGIATAN -->
+
     <div class="report-title">
       LAPORAN KEGIATAN HARIAN
     </div>
 
-<div class="identity">
-  <div><span>Nama Pelaksana</span><b>:</b><span>${esc(val('nama'))}</span></div>
-  <div><span>Wilayah Tugas</span><b>:</b><span>${esc(val('wilayah'))}</span></div>
-  <div><span>Lokasi Pendataan</span><b>:</b><span>${esc(val('lokasi'))}</span></div>
-  <div><span>Tanggal</span><b>:</b><span>${tanggal}</span></div>
-</div>
+    <div class="identity">
+
+      <div>
+        <span>Nama Pelaksana</span>
+        <b>:</b>
+        <span>${esc(val('nama'))}</span>
+      </div>
+
+      <div>
+        <span>NIK</span>
+        <b>:</b>
+        <span>${esc(val('nik'))}</span>
+      </div>
+
+      <div>
+        <span>Wilayah Tugas</span>
+        <b>:</b>
+        <span>${esc(val('wilayah'))}</span>
+      </div>
+
+      <div>
+        <span>Lokasi Pendataan</span>
+        <b>:</b>
+        <span>${esc(val('lokasi'))}</span>
+      </div>
+
+      <div>
+        <span>Tanggal</span>
+        <b>:</b>
+        <span>${tanggal}</span>
+      </div>
+
+    </div>
 
     <h3>Waktu Kegiatan</h3>
 
     <table>
-      <tr><th style="width:5%; text-align: center;">No</th><th style="width:30%; text-align: center;">Jam</th><th style="width:65%; text-align: center;">Uraian Kegiatan</th></tr>
+      <tr>
+        <th style="width:5%;text-align:center;">No</th>
+        <th style="width:30%;text-align:center;">Jam</th>
+        <th style="width:65%;text-align:center;">Uraian Kegiatan</th>
+      </tr>
+
       <tr>
         <td>1</td>
         <td>${val('berangkatMulai')} - ${val('berangkatSelesai')}</td>
         <td>Perjalanan menuju lokasi pendataan</td>
       </tr>
+
       <tr>
         <td>2</td>
         <td>${val('lapanganMulai')} - ${val('lapanganSelesai')}</td>
         <td>Pelaksanaan pendataan lapangan</td>
       </tr>
+
       <tr>
         <td>3</td>
         <td>${val('pulangMulai')} - ${val('pulangSelesai')}</td>
         <td>Perjalanan kembali</td>
       </tr>
+
     </table>
 
     <h3>Rekapitulasi Hasil Pendataan</h3>
 
     <table>
-      <tr><th style="width:80%; text-align: center;">Uraian</th><th style="width:20%; text-align: center;">Jumlah</th></tr>
-      <tr><td>Keluarga target updating</td><td style="text-align: center;">${esc(val('target'))}</td></tr>
-      <tr><td>Rumah tangga ditemukan</td><td style="text-align: center;">${esc(val('ditemukan'))}</td></tr>
-      <tr><td>Rumah tangga pindah/tidak ditemukan</td><td td style="text-align: center;">${esc(val('tidakDitemukan'))}</td></tr>
+      <tr>
+        <th style="width:80%;text-align:center;">Uraian</th>
+        <th style="width:20%;text-align:center;">Jumlah</th>
+      </tr>
+
+      <tr>
+        <td>Keluarga target updating</td>
+        <td style="text-align:center;">${esc(val('target'))}</td>
+      </tr>
+
+      <tr>
+        <td>Rumah tangga ditemukan</td>
+        <td style="text-align:center;">${esc(val('ditemukan'))}</td>
+      </tr>
+
+      <tr>
+        <td>Rumah tangga pindah/tidak ditemukan</td>
+        <td style="text-align:center;">${esc(val('tidakDitemukan'))}</td>
+      </tr>
+
     </table>
 
     <h3>Permasalahan</h3>
+
     <table>
       ${masalah.map((m,i) =>
         `<tr><td style="width:8%">${i+1}</td><td>${esc(m)}</td></tr>`
@@ -339,23 +607,107 @@ fotoHTML += `
     </table>
 
     <h3>Pemecahan Masalah</h3>
+
     <table>
       ${solusi.map((s,i) =>
         `<tr><td style="width:8%">${i+1}</td><td>${esc(s)}</td></tr>`
       ).join('')}
     </table>
 
+    <!-- TANDA TANGAN LAPORAN -->
+
     <div class="signature">
       Jakarta, ${tanggal}<br>
       Yang Melaporkan,
+
       <div class="space"></div>
+
       <b><u>${esc(val('nama'))}</u></b>
     </div>
 
+    <!-- LAMPIRAN DOKUMENTASI KEGIATAN -->
+
     <div class="appendix">
+
       <h3>Lampiran Dokumentasi Kegiatan</h3>
-      <div class="photos">${fotoHTML}</div>
+
+      <div class="photos">
+        ${fotoHTML}
+      </div>
+
     </div>
+
+    <!-- HALAMAN SURAT PERNYATAAN SETELAH FOTO -->
+
+    <div class="statement-page">
+
+      <div class="statement-title">
+        SURAT PERNYATAAN
+      </div>
+
+      <p>
+        Yang bertanda tangan dibawah ini:
+      </p>
+
+      <div class="statement-identity">
+
+        <div>
+          <span>Nama</span>
+          <b>:</b>
+          <span>${esc(val('nama'))}</span>
+        </div>
+
+        <div>
+          <span>NIK</span>
+          <b>:</b>
+          <span>${esc(val('nik'))}</span>
+        </div>
+
+        <div>
+          <span>Jabatan</span>
+          <b>:</b>
+          <span>Mitra Statistik</span>
+        </div>
+
+        <div>
+          <span>Unit Kerja</span>
+          <b>:</b>
+          <span>BPS Kota Jakarta Barat</span>
+        </div>
+
+      </div>
+
+      <div class="statement-paragraph">
+        Menerangkan bahwa dalam rangka melaksanakan perjalanan
+        dinas dalam kota untuk melaksanakan tugas kedinasan
+        sesuai surat tugas nomor: B-322D/31744/VS.330/2026
+        pelaksanaan tanggal ${tanggal}, saya benar-benar tidak
+        menggunakan kendaraan dinas.
+      </div>
+
+      <div class="statement-closing">
+        Demikian pernyataan ini kami buat dengan sebenar-benarnya
+        untuk dipergunakan sebagaimana mestinya. Apabila terdapat
+        kekeliruan dalam pertanggungjawaban SPD dan mengakibatkan
+        kerugian negara, saya bersedia dituntut sesuai aturan yang
+        berlaku dan mengembalikan biaya transport lokal yang sudah
+        saya terima ke kas negara.
+      </div>
+
+      <div class="statement-signature">
+
+        Jakarta Barat, 12 Desember 2026<br>
+        Pelaksana Perjalanan Dinas Dalam Kota
+
+        <div class="name">
+          <b><u>${esc(val('nama'))}</u></b><br>
+          NIK. ${esc(val('nik'))}
+        </div>
+
+      </div>
+
+    </div>
+
   `;
 
   status.textContent =
@@ -364,16 +716,19 @@ fotoHTML += `
   setTimeout(() => window.print(), 300);
 }
 
+
 // Membuat 3 kolom awal secara otomatis
 for (let i = 0; i < 3; i++) {
   tambahIsian('masalahContainer', 'Permasalahan');
   tambahIsian('solusiContainer', 'Pemecahan Masalah');
 }
 
+
 // Mengisi tanggal hari ini
 document.getElementById('tanggal').value =
   new Date().toISOString().slice(0, 10);
 
 </script>
+
 </body>
 </html>
