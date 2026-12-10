@@ -44,54 +44,31 @@ main{margin-top:12px}
 /* Printable report */
 #printArea{display:none}
 
-@media print {
+@media print{
+ @page{size:A4 portrait;margin:15mm 13mm}
 
-  @page {
-    size: A4 portrait;
-    margin: 15mm 13mm;
-  }
+ body{background:white;color:#000;font:10.5pt/1.3 "Times New Roman",serif}
+ header,main{display:none!important}
+ #printArea{display:block!important}
 
-  html {
-    font-size: 16px !important;
-    -webkit-text-size-adjust: none !important;
-    text-size-adjust: none !important;
-  }
+ .report-title{
+   text-align:center;
+   font-weight:bold;
+   font-size:15pt;
+   margin:0 0 18px
+ }
 
-  body {
-    width: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    zoom: 1 !important;
-    background: white;
-    color: #000;
-    font: 10.5pt/1.3 "Times New Roman", serif;
-  }
+ .identity > div {
+   display:grid;
+   grid-template-columns:125px 15px 1fr;
+   gap:0;
+   align-items:start;
+ }
 
-  header,
-  main {
-    display: none !important;
-  }
-
-  #printArea {
-    display: block !important;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-  }
-
-  .report-title {
-    text-align: center;
-    font-weight: bold;
-    font-size: 15pt;
-    margin: 0 0 18px;
-  }
-
-  .identity > div {
-    display: grid;
-    grid-template-columns: 125px 15px 1fr;
-    gap: 0;
-    align-items: start;
-  }
+ .identity b {
+   font-weight:normal;
+   text-align:center;
+ }
 
  table{
    width:100%;
@@ -126,22 +103,38 @@ main{margin-top:12px}
 
  .signature .space{height:62px}
 
+ /* LAMPIRAN SELALU MULAI HALAMAN BARU */
+ .appendix{
+   page-break-before:always;
+   break-before:page;
+ }
+
  .appendix h3{
    text-align:center;
-   margin:48px 0 18px
+   margin:0 0 18px;
+   page-break-after:avoid;
+   break-after:avoid;
  }
 
  .photos{
    display:grid;
    grid-template-columns:1fr 1fr;
-   gap:14px
+   gap:14px;
+   align-items:start;
+ }
+
+ .photos > div{
+   page-break-inside:avoid;
+   break-inside:avoid;
  }
 
  .photos img{
+   display:block;
    width:100%;
    max-height:230px;
    object-fit:contain;
-   page-break-inside:avoid
+   page-break-inside:avoid;
+   break-inside:avoid;
  }
 
  .photo-caption{
@@ -152,7 +145,7 @@ main{margin-top:12px}
 
  .muted{color:#333}
 
- /* SURAT PERNYATAAN */
+ /* SURAT PERNYATAAN SELALU MULAI HALAMAN BARU */
  .statement-page{
    page-break-before:always;
    break-before:page;
